@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* نظام تصميم العطارة
+   الألوان الرئيسية:
+   - أخضر غامق: يمثل الطبيعة والأعشاب
+   - بني دافئ: يمثل التوابل والأصالة
+   - بيج فاتح: مريح للعين
+*/
+
+@layer base {
+  :root {
+    /* ألوان العطارة */
+    --background: 35 30% 96%; /* بيج فاتح */
+    --foreground: 150 30% 15%; /* أخضر غامق */
+
+    --card: 35 25% 98%;
+    --card-foreground: 150 30% 15%;
+
+    --popover: 35 25% 98%;
+    --popover-foreground: 150 30% 15%;
+
+    --primary: 150 40% 25%; /* أخضر غامق رئيسي */
+    --primary-foreground: 35 30% 98%;
+
+    --secondary: 30 35% 35%; /* بني دافئ */
+    --secondary-foreground: 35 30% 98%;
+
+    --muted: 35 20% 90%;
+    --muted-foreground: 150 15% 40%;
+
+    --accent: 30 45% 45%; /* بني فاتح للأكسنت */
+    --accent-foreground: 35 30% 98%;
+
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 20% 85%;
+    --input: 35 20% 90%;
+    --ring: 150 40% 25%;
+
+    --radius: 0.75rem;
+
+    /* ألوان مخصصة إضافية */
+    --success: 150 50% 40%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 45 90% 50%;
+    --warning-foreground: 30 50% 15%;
+
+    --info: 200 70% 45%;
+    --info-foreground: 0 0% 100%;
+
+    /* Sidebar */
+    --sidebar-background: 150 35% 22%;
+    --sidebar-foreground: 35 30% 95%;
+    --sidebar-primary: 35 40% 85%;
+    --sidebar-primary-foreground: 150 35% 15%;
+    --sidebar-accent: 150 30% 28%;
+    --sidebar-accent-foreground: 35 30% 95%;
+    --sidebar-border: 150 25% 30%;
+    --sidebar-ring: 35 40% 85%;
+  }
+
+  .dark {
+    --background: 150 25% 10%;
+    --foreground: 35 30% 95%;
+
+    --card: 150 20% 13%;
+    --card-foreground: 35 30% 95%;
+
+    --popover: 150 20% 13%;
+    --popover-foreground: 35 30% 95%;
+
+    --primary: 150 45% 45%;
+    --primary-foreground: 150 30% 10%;
+
+    --secondary: 30 40% 50%;
+    --secondary-foreground: 30 10% 10%;
+
+    --muted: 150 15% 20%;
+    --muted-foreground: 35 20% 65%;
+
+    --accent: 30 50% 55%;
+    --accent-foreground: 30 10% 10%;
+
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 15% 22%;
+    --input: 150 15% 22%;
+    --ring: 150 45% 45%;
+
+    --success: 150 50% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 45 85% 55%;
+    --warning-foreground: 30 50% 10%;
+
+    --info: 200 65% 50%;
+    --info-foreground: 0 0% 100%;
+
+    --sidebar-background: 150 30% 8%;
+    --sidebar-foreground: 35 30% 90%;
+    --sidebar-primary: 150 45% 45%;
+    --sidebar-primary-foreground: 150 30% 10%;
+    --sidebar-accent: 150 25% 15%;
+    --sidebar-accent-foreground: 35 30% 90%;
+    --sidebar-border: 150 20% 18%;
+    --sidebar-ring: 150 45% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    direction: rtl;
+  }
+
+  body {
+    @apply bg-background text-foreground font-cairo antialiased;
+  }
+
+  /* تحسينات للخطوط العربية */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+}
+
+@layer utilities {
+  /* أنماط خاصة بالعطارة */
+  .gradient-primary {
+    @apply bg-gradient-to-l from-primary to-primary/80;
+  }
+
+  .gradient-secondary {
+    @apply bg-gradient-to-l from-secondary to-secondary/80;
+  }
+
+  .shadow-soft {
+    box-shadow: 0 4px 20px -4px hsl(var(--primary) / 0.15);
+  }
+
+  .shadow-card {
+    box-shadow: 0 2px 12px -2px hsl(var(--foreground) / 0.08);
+  }
+
+  /* تحسينات RTL */
+  .flip-x {
+    transform: scaleX(-1);
+  }
+}
